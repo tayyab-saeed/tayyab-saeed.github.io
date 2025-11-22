@@ -333,7 +333,14 @@ main {
 
 .avatar-box {
   background: var(--bg-gradient-onyx);
-  border-radius: 20px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.avatar-box img {
+  border-radius: 50%;
+  object-fit: cover;
+  aspect-ratio: 1 / 1;
 }
 
 .info-content {
@@ -1098,10 +1105,16 @@ main {
 .project-img {
   position: relative;
   width: 100%;
-  height: 200px;
+  height: 200px; /* Fallback height adjusted for 5:4 */
+  aspect-ratio: 5 / 4; /* 5:4 landscape aspect ratio */
   border-radius: 16px;
   overflow: hidden;
   margin-bottom: 15px;
+  background-color: var(--eerie-black-1); /* Darker background for letterboxing */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--jet); /* Subtle border to define container */
 }
 
 .project-img::before {
@@ -1145,11 +1158,11 @@ main {
 .project-img img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain; /* Show full image within container */
   transition: var(--transition-1);
 }
 
-.project-item > a:hover img { transform: scale(1.1); }
+.project-item > a:hover img { transform: scale(1.05); }
 
 .project-title,
 .project-category { margin-left: 10px; }
@@ -1494,7 +1507,7 @@ textarea.form-input::-webkit-resizer { display: none; }
 
   .sidebar-info { gap: 25px; }
 
-  .avatar-box { border-radius: 30px; }
+  .avatar-box { border-radius: 50%; }
 
   .avatar-box img { width: 120px; }
 
@@ -2031,4 +2044,163 @@ textarea.form-input::-webkit-resizer { display: none; }
 
   .timeline-text { max-width: 700px; }
 
+}/* Carousel Styles */
+.carousel-container {
+  position: relative;
+  width: 100%;
+  margin: auto;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.carousel-slide {
+  display: none;
+  width: 100%;
+}
+
+.carousel-slide.active {
+  display: block;
+  animation: fade 0.5s;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  display: block;
+}
+
+/* Next & previous buttons */
+.carousel-prev, .carousel-next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  width: auto;
+  padding: 16px;
+  margin-top: -22px;
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+  transition: 0.6s ease;
+  border-radius: 0 3px 3px 0;
+  user-select: none;
+  background-color: rgba(0,0,0,0.4);
+  border: none;
+  z-index: 2;
+}
+
+.carousel-next {
+  right: 0;
+  border-radius: 3px 0 0 3px;
+}
+
+.carousel-prev:hover, .carousel-next:hover {
+  background-color: rgba(0,0,0,0.8);
+}
+
+/* Indicators */
+.carousel-indicators {
+  text-align: center;
+  margin-top: 10px;
+  position: absolute;
+  bottom: 15px;
+  width: 100%;
+  z-index: 2;
+}
+
+.dot {
+  cursor: pointer;
+  height: 10px;
+  width: 10px;
+  margin: 0 4px;
+  background-color: rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  display: inline-block;
+  transition: background-color 0.6s ease;
+}
+
+.dot.active, .dot:hover {
+  background-color: var(--academic-blue);
+}
+/* Carousel Styles */
+.carousel-container {
+  position: relative;
+  width: 100%;
+  height: 400px; /* Fixed height */
+  margin: auto;
+  overflow: hidden;
+  border-radius: 14px;
+  background-color: var(--jet); /* Placeholder background */
+}
+
+.carousel-slide {
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+.carousel-slide.active {
+  display: block;
+  animation: fade 0.5s;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Maintains aspect ratio */
+  border-radius: 14px;
+  display: block;
+}
+
+/* Next & previous buttons */
+.carousel-prev, .carousel-next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  width: auto;
+  padding: 16px;
+  margin-top: -22px;
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+  transition: 0.6s ease;
+  border-radius: 0 3px 3px 0;
+  user-select: none;
+  background-color: rgba(0,0,0,0.4);
+  border: none;
+  z-index: 2;
+}
+
+.carousel-next {
+  right: 0;
+  border-radius: 3px 0 0 3px;
+}
+
+.carousel-prev:hover, .carousel-next:hover {
+  background-color: rgba(0,0,0,0.8);
+}
+
+/* Indicators */
+.carousel-indicators {
+  text-align: center;
+  margin-top: 10px;
+  position: absolute;
+  bottom: 15px;
+  width: 100%;
+  z-index: 2;
+}
+
+.dot {
+  cursor: pointer;
+  height: 10px;
+  width: 10px;
+  margin: 0 4px;
+  background-color: rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  display: inline-block;
+  transition: background-color 0.6s ease;
+}
+
+.dot.active, .dot:hover {
+  background-color: var(--academic-blue);
 }
